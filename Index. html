@@ -1,30 +1,155 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>Clipmaster AI</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <style>
-    body {
-      background: #101323;
-      color: white;
-      font-family: Arial;
-      text-align: center;
-      padding: 50px 15px;
-    }
-    h1 { color: #00e5ff; }
-    button {
-      background: #00e5ff;
-      padding: 15px 25px;
-      border: 0;
-      border-radius: 10px;
-      font-size: 17px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clipmaster AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080b16;color:#fff;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:20px;background:#10152a;
+ border-bottom:1px solid #252b48;
+ display:flex;justify-content:space-between;
+ align-items:center;
+}
+.logo{font-size:23px;font-weight:bold;color:#00e5ff}
+.logo span{color:#a855f7}
+.status{font-size:11px;color:#00ffae}
+.container{max-width:850px;margin:auto;padding:20px}
+h1{font-size:27px;margin-bottom:8px}
+.sub{color:#8993b5;font-size:14px}
+.card{
+ background:linear-gradient(145deg,#151c35,#101426);
+ border:1px solid #29365b;border-radius:17px;
+ padding:20px;margin-top:20px;
+}
+.card h2{font-size:18px;margin-top:0}
+.upload{
+ border:2px dashed #5962a5;border-radius:14px;
+ padding:35px 12px;text-align:center;
+ background:#10172b;cursor:pointer;
+}
+.upload strong{color:#00e5ff;font-size:17px}
+input[type=file]{display:none}
+button{
+ border:0;border-radius:10px;padding:14px;
+ background:linear-gradient(90deg,#087cff,#873bff);
+ color:white;font-weight:bold;font-size:15px;
+ cursor:pointer;width:100%;margin-top:14px;
+}
+select{
+ background:#0b1225;color:white;
+ padding:13px;border:1px solid #39466c;
+ border-radius:9px;width:100%;margin-top:10px;
+}
+video{width:100%;border-radius:12px;margin-top:15px}
+.features{
+ display:grid;grid-template-columns:1fr 1fr;
+ gap:12px;margin-top:20px;
+}
+.feature{
+ background:#141a30;border:1px solid #29365b;
+ padding:17px;border-radius:13px;
+}
+.feature b{color:#00dfff}
+.feature p{font-size:12px;color:#929bb9}
+#message{color:#00e5ff;font-size:13px;margin-top:12px}
+footer{text-align:center;color:#64708f;padding:30px;font-size:12px}
+</style>
 </head>
 <body>
-  <h1>Clipmaster AI</h1>
-  <h3>Welcome to Clipmaster AI</h3>
-  <p>Your AI Video Clipping Platform</p>
-  <button>Get Started</button>
+
+<header>
+ <div class="logo">CLIPMASTER <span>AI</span></div>
+ <div class="status">● ONLINE</div>
+</header>
+
+<div class="container">
+ <h1>AI Video Studio 🚀</h1>
+ <p class="sub">Create amazing short videos with Clipmaster AI.</p>
+
+ <div class="card">
+  <h2>🎬 Upload Your Video</h2>
+  <label class="upload" for="videoFile">
+   <strong>＋ Choose Video</strong>
+   <p class="sub">Tap here to upload MP4 or other video</p>
+  </label>
+  <input type="file" id="videoFile" accept="video/*">
+  <video id="preview" controls hidden></video>
+  <p id="fileName" class="sub">No video selected</p>
+ </div>
+
+ <div class="card">
+  <h2>⚡ Clip Settings</h2>
+  <label>Video Format</label>
+  <select id="format">
+   <option value="9:16">9:16 - YouTube Shorts</option>
+   <option value="16:9">16:9 - YouTube Video</option>
+   <option value="1:1">1:1 - Instagram Square</option>
+  </select>
+
+  <label style="display:block;margin-top:18px">Clip Duration</label>
+  <select id="duration">
+   <option>15 Seconds</option>
+   <option>30 Seconds</option>
+   <option>60 Seconds</option>
+  </select>
+
+  <button id="clipBtn">✨ Start AI Clipping</button>
+  <p id="message">Select a video to get started.</p>
+ </div>
+
+ <h2>🔥 Studio Features</h2>
+ <div class="features">
+  <div class="feature">
+   <h2>🎯</h2><b>AI Auto Clips</b>
+   <p>Find interesting moments in videos.</p>
+  </div>
+  <div class="feature">
+   <h2>📱</h2><b>Shorts Maker</b>
+   <p>Create vertical video projects.</p>
+  </div>
+  <div class="feature">
+   <h2>👁️</h2><b>Video Preview</b>
+   <p>Preview your uploaded video.</p>
+  </div>
+  <div class="feature">
+   <h2>⬇️</h2><b>Export Studio</b>
+   <p>Download your finished clips.</p>
+  </div>
+ </div>
+</div>
+
+<footer>CLIPMASTER AI • YOUR VIDEO CREATION STUDIO</footer>
+
+<script>
+const fileInput=document.getElementById('videoFile');
+const preview=document.getElementById('preview');
+const fileName=document.getElementById('fileName');
+const message=document.getElementById('message');
+
+fileInput.addEventListener('change',function(){
+ const file=this.files[0];
+ if(!file)return;
+ if(preview.src)URL.revokeObjectURL(preview.src);
+ preview.src=URL.createObjectURL(file);
+ preview.hidden=false;
+ fileName.textContent="Selected: "+file.name;
+ message.textContent="Video ready. AI processing backend is not connected yet.";
+});
+
+document.getElementById('clipBtn').addEventListener('click',function(){
+ if(!fileInput.files.length){
+  message.textContent="Please upload a video first.";
+  return;
+ }
+ message.textContent="Video selected! AI clipping service needs a backend connection before processing.";
+});
+</script>
 </body>
 </html>
